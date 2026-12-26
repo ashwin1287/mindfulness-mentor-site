@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/kalam_bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/sample.js" defer></script>
 </head>
 <body>
 <header class="wrap top">
@@ -24,9 +25,12 @@
 
 <main>
   <section class="wrap hero">
-    <div>
+    <div class="hero-words">
       <h1>A meditation for how you feel right now.</h1>
       <p class="lead">Tell me how you are, and I'll make a short guided meditation for this moment. Or pick a goal, and I'll have one practice ready for you each day.</p>
+    </div>
+
+    <div class="hero-get">
       <a class="play" href="https://play.google.com/store/apps/details?id=com.mindfulnessmentor.android"><img src="assets/google-play-badge.png" width="232" height="90" alt="Get it on Google Play"></a>
       <p class="soon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.75" width="11" height="18.5" rx="2.75"/><path d="M10.5 18h3"/></svg>
@@ -34,14 +38,28 @@
       </p>
     </div>
 
-    <figure class="window" aria-label="The meditation player, partway through a five-minute meditation">
-      <svg class="dial" viewBox="0 0 300 300" aria-hidden="true">
-        <circle class="dots" cx="150" cy="150" r="128" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 13.404"/>
-        <circle class="arc" cx="150" cy="150" r="128" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="520 804.25" transform="rotate(-90 150 150)"/>
-        <text class="time" x="150" y="158" text-anchor="middle">1:46</text>
-        <text class="label" x="150" y="186" text-anchor="middle">left</text>
-      </svg>
-      <figcaption class="window-caption">Calm before a hard conversation · 5 min</figcaption>
+    <figure class="window" id="exam" data-sample data-seconds="322">
+      <blockquote class="said">“Big exam tomorrow. I can't stop going over everything.”</blockquote>
+      <div class="dial-box" hidden>
+        <svg class="dial" viewBox="0 0 300 300" aria-hidden="true">
+          <circle class="dots" cx="150" cy="150" r="128" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 13.404"/>
+          <circle class="arc" cx="150" cy="150" r="128" fill="none" stroke-width="12" stroke-linecap="round" pathLength="100" transform="rotate(-90 150 150)"/>
+        </svg>
+        <div class="dial-middle">
+          <span class="time">5:22</span>
+          <button type="button" aria-describedby="sample-name">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg>
+            <span>Play</span>
+          </button>
+        </div>
+      </div>
+      <audio controls preload="none" src="assets/samples/resting-before-tomorrow.m4a"></audio>
+      <figcaption>
+        <strong id="sample-name">Resting Before Tomorrow · 5 min</strong>
+        <span>An example check-in, and the whole meditation I made for it. My voice is AI.</span>
+        <span class="sample-problem" role="alert" hidden>It didn't load. Check your connection and tap Play again.</span>
+      </figcaption>
     </figure>
   </section>
 

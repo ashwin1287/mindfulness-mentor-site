@@ -68,7 +68,12 @@ a:active { opacity: .4; }
 .nav a:hover, .nav a[aria-current] { color: var(--ink); }
 
 /* home hero */
-.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-block: 56px 88px; }
+.hero {
+  display: grid; grid-template: "words window" auto "get window" auto / 1.05fr .95fr;
+  column-gap: 56px; padding-block: 56px 88px;
+}
+.hero-words { grid-area: words; align-self: end; }
+.hero-get { grid-area: get; align-self: start; }
 .hero h1 {
   font: 700 clamp(40px, 5.6vw, 62px)/1.12 "Kalam", system-ui, sans-serif;
   color: var(--ink); margin: 0 0 20px; letter-spacing: -.01em; text-wrap: balance;
@@ -80,17 +85,33 @@ a:active { opacity: .4; }
 .soon { display: inline-flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); border-radius: 12px; padding: 11px 16px; font-size: 15px; }
 .soon svg { width: 18px; height: 18px; }
 
+/* the sample meditation */
 .window {
-  position: relative; aspect-ratio: 1 / 1; border-radius: 32px; overflow: hidden;
+  grid-area: window; align-self: center; margin: 0; padding: 32px 28px 28px; border-radius: 32px; text-align: center;
+  scroll-margin-top: 16px;
   background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--accent) 7%, var(--bg)) 0%, color-mix(in srgb, var(--accent) 4.5%, var(--bg)) 70%);
-  display: grid; place-items: center;
 }
-.dial { width: 78%; height: auto; overflow: visible; }
+.window [hidden] { display: none; }
+.said { margin: 0 auto; max-width: 20em; color: var(--ink); font-size: 18px; line-height: 1.45; text-wrap: balance; }
+.window audio { width: 100%; margin: 28px 0; }
+.dial-box { position: relative; width: min(100%, 290px); margin: 24px auto; }
+.dial-box ~ audio:not([controls]) { display: none; }
+.dial { display: block; width: 100%; height: auto; }
 .dial .dots { stroke: var(--dial-dots); }
 .dial .arc { stroke: var(--accent); }
-.dial .time { fill: var(--accent); font: 400 34px system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
-.dial .label { fill: var(--accent-words); font: 510 14px system-ui, -apple-system, sans-serif; }
-.window-caption { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; color: var(--accent-words); font-size: 15px; }
+.dial-middle { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.dial-middle .time { color: var(--accent); font-size: 36px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.dial-middle button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 124px; min-height: 48px; padding: 0 20px 0 16px;
+  border: 0; border-radius: 24px; background: var(--accent); color: var(--bg); font: inherit; font-size: 16px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dial-middle button:active { opacity: .4; }
+.dial-middle button:focus-visible { border-radius: 24px; }
+.dial-middle svg { width: 20px; height: 20px; }
+[data-state="paused"] .icon-pause, [data-state="playing"] .icon-play, [data-state="loading"] svg.icon-play, [data-state="loading"] svg.icon-pause { display: none; }
+.window figcaption { display: grid; gap: 4px; font-size: 15px; line-height: 1.5; color: var(--text); font-weight: 400; }
+.window figcaption strong { color: var(--accent-words); font-weight: 510; }
 
 /* what it does */
 .does { padding-block: 8px 96px; }
@@ -129,8 +150,9 @@ a:active { opacity: .4; }
   .wrap { padding: 0 16px; }
   .top { padding-block: 16px; }
   .nav { gap: 18px; }
-  .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 24px 56px; }
-  .window { max-width: 420px; width: 100%; justify-self: center; }
+  .hero { grid-template: "words" auto "window" auto "get" auto / 1fr; row-gap: 28px; padding-block: 24px 56px; }
+  .hero-words .lead { margin-bottom: 0; }
+  .window { max-width: 420px; width: 100%; justify-self: center; padding-inline: 20px; }
   .lead { font-size: 18px; }
   .does-list { grid-template-columns: 1fr; }
   .does { padding-bottom: 64px; }
