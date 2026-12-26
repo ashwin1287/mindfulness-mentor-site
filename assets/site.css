@@ -74,6 +74,9 @@ a:active { opacity: .4; }
   color: var(--ink); margin: 0 0 20px; letter-spacing: -.01em; text-wrap: balance;
 }
 .lead { font-size: 20px; line-height: 1.55; color: var(--text); margin: 0 0 32px; max-width: 30em; font-weight: 400; }
+/* Google's badge file has clear space built in; the negative margin lines its edge up with the text */
+.play { display: block; width: fit-content; margin: -15px 0 1px -15px; }
+.play img { display: block; width: 232px; height: auto; }
 .soon { display: inline-flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); border-radius: 12px; padding: 11px 16px; font-size: 15px; }
 .soon svg { width: 18px; height: 18px; }
 
