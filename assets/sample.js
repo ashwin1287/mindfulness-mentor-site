@@ -21,11 +21,8 @@ document.querySelectorAll("[data-sample]").forEach((player) => {
     const left = Math.max(0, Math.floor((loaded && audio.duration || length) - position));
     time.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
     const played = loaded && audio.duration ? position / audio.duration : 0;
-    if (arc) {
-      arc.style.strokeDasharray = `${played * 100} 100`;
-      arc.style.visibility = played > 0 ? "visible" : "hidden";
-    }
-    player.style.setProperty("--played", played);
+    arc.style.strokeDasharray = `${played * 100} 100`;
+    arc.style.visibility = played > 0 ? "visible" : "hidden";
     player.dataset.state = !wanted ? "paused" : loading ? "loading" : "playing";
     button.querySelector("span").textContent = !wanted ? "Play" : loading ? "Loading" : "Pause";
   }
