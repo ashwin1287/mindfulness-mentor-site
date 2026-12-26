@@ -110,7 +110,7 @@ a:active { opacity: .4; }
 .dial-middle button:focus-visible { border-radius: 24px; }
 .dial-middle svg { width: 20px; height: 20px; }
 [data-state="paused"] .icon-pause, [data-state="playing"] .icon-play, [data-state="loading"] svg.icon-play, [data-state="loading"] svg.icon-pause { display: none; }
-.window figcaption { display: grid; gap: 4px; font-size: 15px; line-height: 1.5; color: var(--text); font-weight: 400; }
+.window figcaption { text-wrap: balance; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; color: var(--text); font-weight: 400; }
 .window figcaption strong { color: var(--accent-words); font-weight: 510; }
 
 /* what it does */
