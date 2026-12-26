@@ -1,8 +1,6 @@
-// The sample meditation on the home page. Without this script the browser's
+// The sample meditations on the home page. Without this script the browser's
 // own audio controls show instead.
-(() => {
-  const player = document.querySelector("[data-sample]");
-  if (!player) return;
+document.querySelectorAll("[data-sample]").forEach((player) => {
   const audio = player.querySelector("audio");
   const button = player.querySelector("button");
   const time = player.querySelector(".time");
@@ -23,8 +21,11 @@
     const left = Math.max(0, Math.floor((loaded && audio.duration || length) - position));
     time.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
     const played = loaded && audio.duration ? position / audio.duration : 0;
-    arc.style.strokeDasharray = `${played * 100} 100`;
-    arc.style.visibility = played > 0 ? "visible" : "hidden";
+    if (arc) {
+      arc.style.strokeDasharray = `${played * 100} 100`;
+      arc.style.visibility = played > 0 ? "visible" : "hidden";
+    }
+    player.style.setProperty("--played", played);
     player.dataset.state = !wanted ? "paused" : loading ? "loading" : "playing";
     button.querySelector("span").textContent = !wanted ? "Play" : loading ? "Loading" : "Pause";
   }
@@ -55,6 +56,8 @@
   button.addEventListener("click", async () => {
     problem.hidden = true;
     wanted = !wanted;
+    // Only one plays at a time.
+    if (wanted) player.dispatchEvent(new Event("sample-start", { bubbles: true }));
     if (!wanted) {
       if (loaded) audio.pause();
       return show();
@@ -74,6 +77,13 @@
     }
   });
 
+  document.addEventListener("sample-start", (event) => {
+    if (event.target === player || !wanted) return;
+    wanted = false;
+    if (loaded) audio.pause();
+    show();
+  });
+
   // The lock screen or headphones can pause and play it too. The checks on the
   // audio itself ignore late events from the silence.
   audio.addEventListener("play", () => { if (loaded) { wanted = true; show(); } });
@@ -88,6 +98,6 @@
 
   audio.controls = false;
   audio.removeAttribute("src");
-  player.querySelector(".dial-box").hidden = false;
+  player.querySelector(".sample-controls").hidden = false;
   show();
-})();
+});

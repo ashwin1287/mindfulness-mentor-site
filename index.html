@@ -40,7 +40,7 @@
 
     <figure class="window" id="exam" data-sample data-seconds="74">
       <blockquote class="said">“Big exam tomorrow. I can't stop going over everything.”</blockquote>
-      <div class="dial-box" hidden>
+      <div class="dial-box sample-controls" hidden>
         <svg class="dial" viewBox="0 0 300 300" aria-hidden="true">
           <circle class="dots" cx="150" cy="150" r="128" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 13.404"/>
           <circle class="arc" cx="150" cy="150" r="128" fill="none" stroke-width="12" stroke-linecap="round" pathLength="100" transform="rotate(-90 150 150)"/>
@@ -60,6 +60,31 @@
         <span>Just the start of a 5-minute meditation I made for this example check-in. My voice is AI.</span>
         <span class="sample-problem" role="alert" hidden>It didn't load. Check your connection and tap Play again.</span>
       </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap hear" aria-labelledby="hear-title">
+    <h2 id="hear-title">Hear another</h2>
+    <figure class="clip" id="anger" data-sample data-seconds="93">
+      <div class="clip-about">
+        <ul class="picked" aria-label="What was picked in the app">
+          <li>Stressed out</li><li>Angry</li><li>Evening</li>
+        </ul>
+        <figcaption>
+          <strong id="anger-name">Patience in the Heat · 90 second sample</strong>
+          <span>Just the start of a 10-minute meditation I made for these picks, with nothing typed. This is my British male voice, also AI.</span>
+          <span class="sample-problem" role="alert" hidden>It didn't load. Check your connection and tap Play again.</span>
+        </figcaption>
+      </div>
+      <div class="clip-controls sample-controls" hidden>
+        <span class="time">1:33</span>
+        <button type="button" aria-describedby="anger-name">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg>
+          <span>Play</span>
+        </button>
+      </div>
+      <audio controls preload="none" src="assets/samples/patience-in-the-heat-sample.m4a"></audio>
     </figure>
   </section>
 
