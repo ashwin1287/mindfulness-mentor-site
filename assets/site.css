@@ -1,4 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=SN+Pro:wght@400;500;600&display=swap"); /* DRAFT ONLY: replaced by a file served from this site */
+/* SN Pro, served from here so visitors' addresses don't go to Google. Licence: fonts/OFL.txt */
+@font-face {
+  font-family: "SN Pro"; font-weight: 400 600; font-display: swap;
+  src: url("fonts/sn-pro.woff2") format("woff2");
+}
 :root {
   --bg: #ffffff;
   --surface: #f2f2f2;
