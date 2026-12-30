@@ -27,7 +27,10 @@
         const [turns, r] = [[3, 52], 0, [2, 74], [6, 50], [1, 64]][i];
         // Keep them round: no wider than the loops need, with a plain stretch either side.
         const half = Math.min(Math.abs(x1 - x0), turns * r * k * 1.5) / 2, ends = Math.abs(x1 - x0) / 2 - half > 40 * k;
-        return [...(ends ? [[x0, y + 14 * k]] : []), ...loops(c - d * half, c + d * half, y, y, r * k, turns), ...(ends ? [[x1, y + 14 * k]] : [])];
+        // Loops only join up when drawn left to right, so turn them round for a leftward sweep.
+        const round = loops(c - half, c + half, y, y, r * k, turns);
+        if (d < 0) round.reverse();
+        return [...(ends ? [[x0, y + 14 * k]] : []), ...round, ...(ends ? [[x1, y + 14 * k]] : [])];
       };
       const path = [];
       if (small) {
